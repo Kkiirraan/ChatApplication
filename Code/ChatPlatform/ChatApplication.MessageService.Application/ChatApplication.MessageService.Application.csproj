@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ChatApplication.MessageService.Domain\ChatApplication.MessageService.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Features\ChatRequests\" />
+    <Folder Include="Features\Conversations\" />
+    <Folder Include="Features\Messages\" />
+    <Folder Include="Features\Groups\" />
+    <Folder Include="Features\Users\" />
+    <Folder Include="DTOs\" />
+    <Folder Include="Common\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+  </ItemGroup>
+
+</Project>

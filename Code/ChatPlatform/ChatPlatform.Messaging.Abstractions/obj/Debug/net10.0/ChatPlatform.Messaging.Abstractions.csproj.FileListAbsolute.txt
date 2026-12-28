@@ -1,0 +1,13 @@
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\bin\Debug\net10.0\ChatPlatform.Messaging.Abstractions.deps.json
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\bin\Debug\net10.0\ChatPlatform.Messaging.Abstractions.dll
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\bin\Debug\net10.0\ChatPlatform.Messaging.Abstractions.pdb
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\obj\Debug\net10.0\ChatPlatform.Messaging.Abstractions.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\obj\Debug\net10.0\ChatPlatform.Messaging.Abstractions.AssemblyInfoInputs.cache
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\obj\Debug\net10.0\ChatPlatform.Messaging.Abstractions.AssemblyInfo.cs
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\obj\Debug\net10.0\ChatPlatform.Messaging.Abstractions.csproj.CoreCompileInputs.cache
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\obj\Debug\net10.0\ChatPlatform.Messaging.Abstractions.sourcelink.json
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\obj\Debug\net10.0\ChatPlatform.Messaging.Abstractions.dll
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\obj\Debug\net10.0\refint\ChatPlatform.Messaging.Abstractions.dll
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\obj\Debug\net10.0\ChatPlatform.Messaging.Abstractions.pdb
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\obj\Debug\net10.0\ref\ChatPlatform.Messaging.Abstractions.dll
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatPlatform.Messaging.Abstractions\obj\Debug\net10.0\ChatPlat.85B5F189.Up2Date

@@ -6,4 +6,16 @@
     <Project Path="ChatApplication.AuthenticationService.Domain/ChatApplication.AuthenticationService.Domain.csproj" />
     <Project Path="ChatApplication.AuthenticationService.Infrastructure/ChatApplication.AuthenticationService.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/BrokerService/">
+    <Project Path="ChatPlatform.Messaging.Abstractions/ChatPlatform.Messaging.Abstractions.csproj" Id="c8592316-67a0-447f-bf81-ab8cef3a51ca" />
+    <Project Path="ChatPlatform.Messaging.Contracts/ChatPlatform.Messaging.Contracts.csproj" Id="d0359546-4221-4f06-afdf-534ea524df53" />
+    <Project Path="ChatPlatform.Messaging.Kafka/ChatPlatform.Messaging.Kafka.csproj" Id="98afe0ce-2ae0-48bf-9d37-265d18738376" />
+  </Folder>
+  <Folder Name="/MessageService/" />
+  <Folder Name="/MessageService/src/">
+    <Project Path="ChatApplication.MessageService.Api/ChatApplication.MessageService.Api.csproj" Id="3022d9ff-7acd-40ea-aa50-124577b15629" />
+    <Project Path="ChatApplication.MessageService.Application/ChatApplication.MessageService.Application.csproj" Id="1d737f9d-db84-40b4-970b-28b0929c7f8a" />
+    <Project Path="ChatApplication.MessageService.Domain/ChatApplication.MessageService.Domain.csproj" Id="d295a0f8-849e-4940-85f3-fec35b264430" />
+    <Project Path="ChatApplication.MessageService.Infrastructure/ChatApplication.MessageService.Infrastructure.csproj" Id="bbe4b72c-79fa-4c5a-95a1-047c91533562" />
+  </Folder>
 </Solution>

@@ -1,0 +1,16 @@
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\bin\Debug\net10.0\ChatApplication.MessageService.Application.deps.json
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\bin\Debug\net10.0\ChatApplication.MessageService.Application.dll
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\bin\Debug\net10.0\ChatApplication.MessageService.Application.pdb
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\bin\Debug\net10.0\ChatApplication.MessageService.Domain.dll
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\bin\Debug\net10.0\ChatApplication.MessageService.Domain.pdb
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\ChatApplication.MessageService.Application.csproj.AssemblyReference.cache
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\ChatApplication.MessageService.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\ChatApplication.MessageService.Application.AssemblyInfoInputs.cache
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\ChatApplication.MessageService.Application.AssemblyInfo.cs
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\ChatApplication.MessageService.Application.csproj.CoreCompileInputs.cache
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\ChatApplication.MessageService.Application.sourcelink.json
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\ChatAppl.38F3624D.Up2Date
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\ChatApplication.MessageService.Application.dll
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\refint\ChatApplication.MessageService.Application.dll
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\ChatApplication.MessageService.Application.pdb
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Application\obj\Debug\net10.0\ref\ChatApplication.MessageService.Application.dll
