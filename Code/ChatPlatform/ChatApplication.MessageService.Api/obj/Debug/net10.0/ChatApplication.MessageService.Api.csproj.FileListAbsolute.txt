@@ -199,3 +199,17 @@ C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.
 C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\bin\Debug\net10.0\ChatApplication.MessageService.Api.staticwebassets.runtime.json
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\bin\Debug\net10.0\ChatApplication.MessageService.Api.runtimeconfig.dev.json
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\HotReload\browser-tools-key.public.json
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\HotReload\browser-tools-key.private.json
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\jsmodules\jsmodules.build.manifest.json
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\scopedcss\scopedcss.cache
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\compressed\wvmenw5wie-{0}-rjdcloqhyr-rjdcloqhyr.gz
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\compressed\j5wh2oo4n9-{0}-jgzaezazuw-jgzaezazuw.gz
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\compressed\ngeio9ylv5-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\compressed\7jujqpw1x2-{0}-s4lgjzma9z-s4lgjzma9z.gz
+C:\Users\kiran\Programming\C#\ChatApplication\Code\ChatPlatform\ChatApplication.MessageService.Api\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

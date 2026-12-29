@@ -15,4 +15,9 @@ public class ChatRequest
     public DateTime CreatedAtUtc { get; set; }
 
     public DateTime? RespondedAtUtc { get; set; }
+
+    // Navigation properties
+    public ChatUser Sender { get; set; } = null!;
+
+    public ChatUser Receiver { get; set; } = null!;
 }

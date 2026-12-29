@@ -1,4 +1,5 @@
 using ChatApplication.MessageService.Application.Interfaces;
+using ChatApplication.MessageService.Application.Services;
 using ChatApplication.MessageService.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,6 +18,13 @@ builder.Services.AddDbContext<MessageDbContext>(options =>
 
 builder.Services.AddScoped<IMessageDbContext>(serviceProvider =>
     serviceProvider.GetRequiredService<MessageDbContext>());
+
+
+// Application services
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IChatRequestService, ChatRequestService>();
+builder.Services.AddScoped<IConversationService, ConversationService>();
+builder.Services.AddScoped<IMessageService, MessageService>();
 
 var app = builder.Build();
 

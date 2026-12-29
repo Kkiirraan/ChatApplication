@@ -25,7 +25,8 @@
         "runtime": {
           "lib/net10.0/Confluent.Kafka.dll": {
             "assemblyVersion": "2.16.0.0",
-            "fileVersion": "2.16.0.0"
+            "fileVersion": "2.16.0.0",
+            "localPath": "Confluent.Kafka.dll"
           }
         }
       },
@@ -34,132 +35,158 @@
           "runtimes/linux-arm64/native/alpine-librdkafka.so": {
             "rid": "linux-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-arm64/native/alpine-librdkafka.so"
           },
           "runtimes/linux-arm64/native/librdkafka.so": {
             "rid": "linux-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-arm64/native/librdkafka.so"
           },
           "runtimes/linux-s390x/native/librdkafka.so": {
             "rid": "linux-s390x",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-s390x/native/librdkafka.so"
           },
           "runtimes/linux-x64/native/alpine-librdkafka.so": {
             "rid": "linux-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-x64/native/alpine-librdkafka.so"
           },
           "runtimes/linux-x64/native/centos8-librdkafka.so": {
             "rid": "linux-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-x64/native/centos8-librdkafka.so"
           },
           "runtimes/linux-x64/native/librdkafka.so": {
             "rid": "linux-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-x64/native/librdkafka.so"
           },
           "runtimes/osx-arm64/native/librdkafka.dylib": {
             "rid": "osx-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/osx-arm64/native/librdkafka.dylib"
           },
           "runtimes/osx-x64/native/librdkafka.dylib": {
             "rid": "osx-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/osx-x64/native/librdkafka.dylib"
           },
           "runtimes/win-x64/native/libcrypto-3-x64.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "3.6.3.0"
+            "fileVersion": "3.6.3.0",
+            "localPath": "runtimes/win-x64/native/libcrypto-3-x64.dll"
           },
           "runtimes/win-x64/native/libcurl.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "8.21.0.0"
+            "fileVersion": "8.21.0.0",
+            "localPath": "runtimes/win-x64/native/libcurl.dll"
           },
           "runtimes/win-x64/native/librdkafka.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/librdkafka.dll"
           },
           "runtimes/win-x64/native/librdkafkacpp.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/librdkafkacpp.dll"
           },
           "runtimes/win-x64/native/libssl-3-x64.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "3.6.3.0"
+            "fileVersion": "3.6.3.0",
+            "localPath": "runtimes/win-x64/native/libssl-3-x64.dll"
           },
           "runtimes/win-x64/native/msvcp140.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "14.40.33816.0"
+            "fileVersion": "14.40.33816.0",
+            "localPath": "runtimes/win-x64/native/msvcp140.dll"
           },
           "runtimes/win-x64/native/vcruntime140.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "14.40.33816.0"
+            "fileVersion": "14.40.33816.0",
+            "localPath": "runtimes/win-x64/native/vcruntime140.dll"
           },
           "runtimes/win-x64/native/z.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "1.3.2.0"
+            "fileVersion": "1.3.2.0",
+            "localPath": "runtimes/win-x64/native/z.dll"
           },
           "runtimes/win-x64/native/zstd.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "1.5.7.0"
+            "fileVersion": "1.5.7.0",
+            "localPath": "runtimes/win-x64/native/zstd.dll"
           },
           "runtimes/win-x86/native/libcrypto-3.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "3.6.3.0"
+            "fileVersion": "3.6.3.0",
+            "localPath": "runtimes/win-x86/native/libcrypto-3.dll"
           },
           "runtimes/win-x86/native/libcurl.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "8.21.0.0"
+            "fileVersion": "8.21.0.0",
+            "localPath": "runtimes/win-x86/native/libcurl.dll"
           },
           "runtimes/win-x86/native/librdkafka.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/librdkafka.dll"
           },
           "runtimes/win-x86/native/librdkafkacpp.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/librdkafkacpp.dll"
           },
           "runtimes/win-x86/native/libssl-3.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "3.6.3.0"
+            "fileVersion": "3.6.3.0",
+            "localPath": "runtimes/win-x86/native/libssl-3.dll"
           },
           "runtimes/win-x86/native/msvcp140.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "14.40.33816.0"
+            "fileVersion": "14.40.33816.0",
+            "localPath": "runtimes/win-x86/native/msvcp140.dll"
           },
           "runtimes/win-x86/native/vcruntime140.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "14.40.33816.0"
+            "fileVersion": "14.40.33816.0",
+            "localPath": "runtimes/win-x86/native/vcruntime140.dll"
           },
           "runtimes/win-x86/native/z.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "1.3.2.0"
+            "fileVersion": "1.3.2.0",
+            "localPath": "runtimes/win-x86/native/z.dll"
           },
           "runtimes/win-x86/native/zstd.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "1.5.7.0"
+            "fileVersion": "1.5.7.0",
+            "localPath": "runtimes/win-x86/native/zstd.dll"
           }
         }
       },
@@ -170,7 +197,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1026.32716"
+            "fileVersion": "10.0.1026.32716",
+            "localPath": "Microsoft.Extensions.Configuration.Abstractions.dll"
           }
         }
       },
@@ -178,7 +206,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1026.32716"
+            "fileVersion": "10.0.1026.32716",
+            "localPath": "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
           }
         }
       },
@@ -186,7 +215,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Primitives.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1026.32716"
+            "fileVersion": "10.0.1026.32716",
+            "localPath": "Microsoft.Extensions.Primitives.dll"
           }
         }
       },

@@ -16,7 +16,6 @@
     <Folder Include="Features\Messages\" />
     <Folder Include="Features\Groups\" />
     <Folder Include="Features\Users\" />
-    <Folder Include="DTOs\" />
     <Folder Include="Common\" />
   </ItemGroup>
 
