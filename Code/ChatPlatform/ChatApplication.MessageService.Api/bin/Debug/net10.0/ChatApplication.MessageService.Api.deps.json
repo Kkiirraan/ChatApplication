@@ -10,6 +10,7 @@
         "dependencies": {
           "ChatApplication.MessageService.Application": "1.0.0",
           "ChatApplication.MessageService.Infrastructure": "1.0.0",
+          "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.16",
           "Microsoft.AspNetCore.OpenApi": "10.0.13",
           "Microsoft.EntityFrameworkCore.Design": "10.0.16"
         },

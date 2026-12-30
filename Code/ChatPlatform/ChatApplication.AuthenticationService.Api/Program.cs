@@ -22,17 +22,17 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddInfrastructure(builder.Configuration);
 
-builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
 
 builder.Services.AddOptions<JwtSettings>()
-    .Bind(builder.Configuration.GetSection("Jwt"))
+    .Bind(builder.Configuration.GetSection("JwtSettings"))
     .Validate(s => !string.IsNullOrWhiteSpace(s.SigningKey), "Jwt:SigningKey is missing or empty.")
     .Validate(s => !string.IsNullOrWhiteSpace(s.Issuer), "Jwt:Issuer is missing or empty.")
     .Validate(s => !string.IsNullOrWhiteSpace(s.Audience), "Jwt:Audience is missing or empty.")
     .ValidateOnStart();
 
 
-var jwtSettings = builder.Configuration.GetSection("Jwt").Get<JwtSettings>()
+var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>()
     ?? throw new InvalidOperationException("Jwt configuration section is missing.");
 
 
