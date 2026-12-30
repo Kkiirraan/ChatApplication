@@ -1,6 +1,7 @@
 ﻿using ChatApplication.MessageService.Application.DTOs.Messages;
 using ChatApplication.MessageService.Application.Exceptions;
 using ChatApplication.MessageService.Application.Interfaces;
+using ChatApplication.MessageService.Application.Interfaces.Repositories;
 using ChatApplication.MessageService.Domain.Entities;
 using ChatApplication.MessageService.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -9,59 +10,61 @@ namespace ChatApplication.MessageService.Application.Services;
 
 public sealed class MessageService : IMessageService
 {
-    private readonly IMessageDbContext _dbContext;
+    private readonly IMessageRepository _messageRepository;
+    private readonly IConversationRepository _conversationRepository;
+    private readonly IUnitOfWork _unitOfWork;
     private readonly ICurrentUserService _currentUserService;
 
     public MessageService(
-        IMessageDbContext dbContext,
+        IMessageRepository messageRepository,
+        IConversationRepository conversationRepository,
+        IUnitOfWork unitOfWork,
         ICurrentUserService currentUserService)
     {
-        _dbContext = dbContext;
+        _messageRepository = messageRepository;
+        _conversationRepository = conversationRepository;
+        _unitOfWork = unitOfWork;
         _currentUserService = currentUserService;
     }
 
-    // ----------------------------------------------------
-    // SEND MESSAGE
-    // ----------------------------------------------------
-
     public async Task<MessageResponseDto> SendMessageAsync(
         SendMessageDto request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         var senderId = _currentUserService.UserId;
 
-        await EnsureActiveMemberAsync(
+        await EnsureMemberAsync(
             request.ConversationId,
             senderId,
             cancellationToken);
 
         if (string.IsNullOrWhiteSpace(request.Content))
         {
-            throw new BusinessException(
-                "Message content cannot be empty.");
+            throw new BusinessException("Message content is required.");
         }
 
         if (request.Content.Length > 1_000_000)
         {
             throw new BusinessException(
-                "Message content is too large.");
+                "Message content cannot exceed 1,000,000 characters.");
         }
 
         if (request.ReplyToMessageId.HasValue)
         {
-            var replyMessage = await _dbContext.Messages
-                .FirstOrDefaultAsync(
-                    x => x.Id == request.ReplyToMessageId.Value &&
-                         x.ConversationId == request.ConversationId &&
-                         x.DeletedAtUtc == null,
-                    cancellationToken);
+            var replyTarget = await _messageRepository.GetReplyTargetAsync(
+                request.ReplyToMessageId.Value,
+                cancellationToken);
 
-            if (replyMessage is null)
+            if (replyTarget is null ||
+                replyTarget.ConversationId != request.ConversationId ||
+                replyTarget.DeletedAtUtc is not null)
             {
-                throw new NotFoundException(
-                    "Reply target was not found in this conversation.");
+                throw new BusinessException(
+                    "The message you are replying to is invalid.");
             }
         }
+
+        var now = DateTime.UtcNow;
 
         var message = new Message
         {
@@ -71,37 +74,37 @@ public sealed class MessageService : IMessageService
             Type = request.Type,
             Content = request.Content,
             ReplyToMessageId = request.ReplyToMessageId,
-            SentAtUtc = DateTime.UtcNow
+            SentAtUtc = now
         };
 
-        _dbContext.Messages.Add(message);
+        _messageRepository.Add(message);
 
-        var conversation = await _dbContext.Conversations
-            .FirstAsync(
-                x => x.Id == request.ConversationId,
-                cancellationToken);
+        var conversation = await _conversationRepository.GetByIdAsync(
+            request.ConversationId,
+            cancellationToken);
 
-        conversation.UpdatedAtUtc = message.SentAtUtc;
+        if (conversation is null)
+        {
+            throw new NotFoundException("Conversation was not found.");
+        }
 
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        conversation.UpdatedAtUtc = now;
 
-        return MapMessage(message);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return MapToResponse(message);
     }
 
-    // ----------------------------------------------------
-    // GET MESSAGE HISTORY
-    // ----------------------------------------------------
-
-    public async Task<IReadOnlyList<MessageResponseDto>> GetMessagesAsync(
+    public async Task<List<MessageResponseDto>> GetMessagesAsync(
         Guid conversationId,
-        DateTime? beforeSentAtUtc = null,
-        Guid? beforeMessageId = null,
-        int pageSize = 50,
-        CancellationToken cancellationToken = default)
+        DateTime? beforeSentAtUtc,
+        Guid? beforeMessageId,
+        int pageSize,
+        CancellationToken cancellationToken)
     {
         var currentUserId = _currentUserService.UserId;
 
-        await EnsureActiveMemberAsync(
+        await EnsureMemberAsync(
             conversationId,
             currentUserId,
             cancellationToken);
@@ -115,73 +118,36 @@ public sealed class MessageService : IMessageService
         if (beforeSentAtUtc.HasValue != beforeMessageId.HasValue)
         {
             throw new BusinessException(
-                "Both pagination cursor values must be provided together.");
+                "Both pagination cursor values must be supplied together.");
         }
 
-        var query = _dbContext.Messages
-            .AsNoTracking()
-            .Where(x =>
-                x.ConversationId == conversationId &&
-                x.DeletedAtUtc == null);
+        var messages = await _messageRepository.GetMessagesAsync(
+            conversationId,
+            beforeSentAtUtc,
+            beforeMessageId,
+            pageSize,
+            cancellationToken);
 
-        if (beforeSentAtUtc.HasValue && beforeMessageId.HasValue)
-        {
-            var cursorTime = beforeSentAtUtc.Value;
-            var cursorId = beforeMessageId.Value;
-
-            query = query.Where(x =>
-                x.SentAtUtc < cursorTime ||
-                (x.SentAtUtc == cursorTime && x.Id.CompareTo(cursorId) < 0));
-        }
-
-        var messages = await query
-            .OrderByDescending(x => x.SentAtUtc)
-            .ThenByDescending(x => x.Id)
-            .Take(pageSize)
-            .Select(x => new MessageResponseDto(
-                x.Id,
-                x.ConversationId,
-                x.SenderId,
-                x.Type,
-                x.Content,
-                x.ReplyToMessageId,
-                x.ForwardedFromMessageId,
-                x.SentAtUtc,
-                x.EditedAtUtc,
-                x.DeletedAtUtc))
-            .ToListAsync(cancellationToken);
-
-        return messages;
+        return messages.Select(MapToResponse).ToList();
     }
-
-    // ----------------------------------------------------
-    // EDIT MESSAGE
-    // ----------------------------------------------------
 
     public async Task<MessageResponseDto> EditMessageAsync(
         Guid messageId,
         EditMessageDto request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         var currentUserId = _currentUserService.UserId;
 
-        if (string.IsNullOrWhiteSpace(request.Content))
-        {
-            throw new BusinessException(
-                "Message content cannot be empty.");
-        }
-
-        var message = await _dbContext.Messages
-            .FirstOrDefaultAsync(
-                x => x.Id == messageId,
-                cancellationToken);
+        var message = await _messageRepository.GetByIdAsync(
+            messageId,
+            cancellationToken);
 
         if (message is null)
         {
             throw new NotFoundException("Message was not found.");
         }
 
-        await EnsureActiveMemberAsync(
+        await EnsureMemberAsync(
             message.ConversationId,
             currentUserId,
             cancellationToken);
@@ -192,41 +158,48 @@ public sealed class MessageService : IMessageService
                 "You can only edit your own messages.");
         }
 
-        if (message.DeletedAtUtc != null)
+        if (message.DeletedAtUtc is not null)
         {
             throw new BusinessException(
-                "Deleted messages cannot be edited.");
+                "A deleted message cannot be edited.");
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Content))
+        {
+            throw new BusinessException(
+                "Message content cannot be empty.");
+        }
+
+        if (request.Content.Length > 1_000_000)
+        {
+            throw new BusinessException(
+                "Message content cannot exceed 1,000,000 characters.");
         }
 
         message.Content = request.Content;
         message.EditedAtUtc = DateTime.UtcNow;
 
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return MapMessage(message);
+        return MapToResponse(message);
     }
-
-    // ----------------------------------------------------
-    // DELETE MESSAGE
-    // ----------------------------------------------------
 
     public async Task DeleteMessageAsync(
         Guid messageId,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         var currentUserId = _currentUserService.UserId;
 
-        var message = await _dbContext.Messages
-            .FirstOrDefaultAsync(
-                x => x.Id == messageId,
-                cancellationToken);
+        var message = await _messageRepository.GetByIdAsync(
+            messageId,
+            cancellationToken);
 
         if (message is null)
         {
             throw new NotFoundException("Message was not found.");
         }
 
-        await EnsureActiveMemberAsync(
+        await EnsureMemberAsync(
             message.ConversationId,
             currentUserId,
             cancellationToken);
@@ -237,47 +210,41 @@ public sealed class MessageService : IMessageService
                 "You can only delete your own messages.");
         }
 
-        if (message.DeletedAtUtc != null)
+        if (message.DeletedAtUtc is not null)
         {
-            throw new BusinessException(
-                "Message has already been deleted.");
+            throw new BusinessException("Message is already deleted.");
         }
 
-        // Soft delete: retain the database record.
-        message.DeletedAtUtc = DateTime.UtcNow;
+        // Soft delete: retain the message record.
         message.Content = null;
+        message.DeletedAtUtc = DateTime.UtcNow;
 
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
     }
-
-    // ----------------------------------------------------
-    // FORWARD MESSAGE
-    // ----------------------------------------------------
 
     public async Task<MessageResponseDto> ForwardMessageAsync(
         ForwardMessageDto request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         var currentUserId = _currentUserService.UserId;
 
-        var originalMessage = await _dbContext.Messages
-            .FirstOrDefaultAsync(
-                x => x.Id == request.OriginalMessageId &&
-                     x.DeletedAtUtc == null,
-                cancellationToken);
+        var originalMessage = await _messageRepository.GetByIdAsync(
+            request.OriginalMessageId,
+            cancellationToken);
 
-        if (originalMessage is null)
+        if (originalMessage is null ||
+            originalMessage.DeletedAtUtc is not null)
         {
             throw new NotFoundException(
                 "Original message was not found.");
         }
 
-        await EnsureActiveMemberAsync(
+        await EnsureMemberAsync(
             originalMessage.ConversationId,
             currentUserId,
             cancellationToken);
 
-        await EnsureActiveMemberAsync(
+        await EnsureMemberAsync(
             request.TargetConversationId,
             currentUserId,
             cancellationToken);
@@ -293,42 +260,43 @@ public sealed class MessageService : IMessageService
             SentAtUtc = DateTime.UtcNow
         };
 
-        _dbContext.Messages.Add(forwardedMessage);
+        _messageRepository.Add(forwardedMessage);
 
-        var targetConversation = await _dbContext.Conversations
-            .FirstAsync(
-                x => x.Id == request.TargetConversationId,
+        var targetConversation =
+            await _conversationRepository.GetByIdAsync(
+                request.TargetConversationId,
                 cancellationToken);
 
-        targetConversation.UpdatedAtUtc = forwardedMessage.SentAtUtc;
+        if (targetConversation is null)
+        {
+            throw new NotFoundException(
+                "Target conversation was not found.");
+        }
 
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        targetConversation.UpdatedAtUtc = DateTime.UtcNow;
 
-        return MapMessage(forwardedMessage);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return MapToResponse(forwardedMessage);
     }
-
-    // ----------------------------------------------------
-    // ADD REACTION
-    // ----------------------------------------------------
 
     public async Task AddReactionAsync(
         AddReactionDto request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         var currentUserId = _currentUserService.UserId;
 
-        var message = await _dbContext.Messages
-            .FirstOrDefaultAsync(
-                x => x.Id == request.MessageId &&
-                     x.DeletedAtUtc == null,
-                cancellationToken);
+        var message = await _messageRepository.GetByIdAsync(
+            request.MessageId,
+            cancellationToken);
 
-        if (message is null)
+        if (message is null ||
+            message.DeletedAtUtc is not null)
         {
             throw new NotFoundException("Message was not found.");
         }
 
-        await EnsureActiveMemberAsync(
+        await EnsureMemberAsync(
             message.ConversationId,
             currentUserId,
             cancellationToken);
@@ -340,111 +308,96 @@ public sealed class MessageService : IMessageService
                 "Reaction must contain between 1 and 32 characters.");
         }
 
-        var existingReaction = await _dbContext.MessageReactions
-            .FirstOrDefaultAsync(
-                x => x.MessageId == request.MessageId &&
-                     x.UserId == currentUserId,
-                cancellationToken);
+        var reaction = await _messageRepository.GetReactionAsync(
+            request.MessageId,
+            currentUserId,
+            cancellationToken);
 
-        if (existingReaction is not null)
+        if (reaction is null)
         {
-            existingReaction.ReactionType =
-                request.ReactionType.Trim();
-        }
-        else
-        {
-            var reaction = new MessageReaction
+            _messageRepository.AddReaction(new MessageReaction
             {
                 Id = Guid.NewGuid(),
                 MessageId = request.MessageId,
                 UserId = currentUserId,
                 ReactionType = request.ReactionType.Trim(),
                 CreatedAtUtc = DateTime.UtcNow
-            };
-
-            _dbContext.MessageReactions.Add(reaction);
+            });
+        }
+        else
+        {
+            reaction.ReactionType = request.ReactionType.Trim();
+            reaction.CreatedAtUtc = DateTime.UtcNow;
         }
 
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
     }
-
-    // ----------------------------------------------------
-    // REMOVE REACTION
-    // ----------------------------------------------------
 
     public async Task RemoveReactionAsync(
         Guid messageId,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         var currentUserId = _currentUserService.UserId;
 
-        var message = await _dbContext.Messages
-            .FirstOrDefaultAsync(
-                x => x.Id == messageId,
-                cancellationToken);
+        var message = await _messageRepository.GetByIdAsync(
+            messageId,
+            cancellationToken);
 
         if (message is null)
         {
             throw new NotFoundException("Message was not found.");
         }
 
-        await EnsureActiveMemberAsync(
+        await EnsureMemberAsync(
             message.ConversationId,
             currentUserId,
             cancellationToken);
 
-        var reaction = await _dbContext.MessageReactions
-            .FirstOrDefaultAsync(
-                x => x.MessageId == messageId &&
-                     x.UserId == currentUserId,
-                cancellationToken);
+        var reaction = await _messageRepository.GetReactionAsync(
+            messageId,
+            currentUserId,
+            cancellationToken);
 
         if (reaction is null)
         {
-            return;
+            throw new NotFoundException("Reaction was not found.");
         }
 
-        _dbContext.MessageReactions.Remove(reaction);
+        _messageRepository.RemoveReaction(reaction);
 
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
     }
-
-    // ----------------------------------------------------
-    // MARK MESSAGE AS READ
-    // ----------------------------------------------------
 
     public async Task MarkMessageReadAsync(
         MarkMessageReadDto request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         var currentUserId = _currentUserService.UserId;
 
-        var message = await _dbContext.Messages
-            .FirstOrDefaultAsync(
-                x => x.Id == request.MessageId &&
-                     x.DeletedAtUtc == null,
-                cancellationToken);
+        var message = await _messageRepository.GetByIdAsync(
+            request.MessageId,
+            cancellationToken);
 
         if (message is null)
         {
             throw new NotFoundException("Message was not found.");
         }
 
-        await EnsureActiveMemberAsync(
+        await EnsureMemberAsync(
             message.ConversationId,
             currentUserId,
             cancellationToken);
 
+        // A sender does not need a receipt for their own message.
         if (message.SenderId == currentUserId)
         {
             return;
         }
 
-        var receipt = await _dbContext.MessageReceipts
-            .FirstOrDefaultAsync(
-                x => x.MessageId == request.MessageId &&
-                     x.UserId == currentUserId,
-                cancellationToken);
+        var receipt = await _messageRepository.GetReceiptAsync(
+            request.MessageId,
+            currentUserId,
+            cancellationToken);
 
         if (receipt is null)
         {
@@ -454,35 +407,31 @@ public sealed class MessageService : IMessageService
                 MessageId = request.MessageId,
                 UserId = currentUserId,
                 Status = ReceiptStatus.Read,
+                DeliveredAtUtc = DateTime.UtcNow,
                 ReadAtUtc = DateTime.UtcNow
             };
 
-            _dbContext.MessageReceipts.Add(receipt);
+            _messageRepository.AddReceipt(receipt);
         }
         else
         {
             receipt.Status = ReceiptStatus.Read;
+            receipt.DeliveredAtUtc ??= DateTime.UtcNow;
             receipt.ReadAtUtc ??= DateTime.UtcNow;
         }
 
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    // ----------------------------------------------------
-    // HELPER METHODS
-    // ----------------------------------------------------
-
-    private async Task EnsureActiveMemberAsync(
+    private async Task EnsureMemberAsync(
         Guid conversationId,
         Guid userId,
         CancellationToken cancellationToken)
     {
-        var isMember = await _dbContext.ConversationMembers
-            .AnyAsync(
-                x => x.ConversationId == conversationId &&
-                     x.UserId == userId &&
-                     x.LeftAtUtc == null,
-                cancellationToken);
+        var isMember = await _conversationRepository.IsMemberAsync(
+            conversationId,
+            userId,
+            cancellationToken);
 
         if (!isMember)
         {
@@ -491,7 +440,7 @@ public sealed class MessageService : IMessageService
         }
     }
 
-    private static MessageResponseDto MapMessage(Message message)
+    private static MessageResponseDto MapToResponse(Message message)
     {
         return new MessageResponseDto(
             message.Id,

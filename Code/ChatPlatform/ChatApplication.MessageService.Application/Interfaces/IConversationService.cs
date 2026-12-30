@@ -6,7 +6,7 @@ public interface IConversationService
 {
     Task<ConversationResponseDto> CreateGroupAsync(CreateGroupConversationDto request, CancellationToken cancellationToken = default);
 
-    Task<IReadOnlyList<ConversationResponseDto>> GetMyConversationsAsync(CancellationToken cancellationToken = default);
+    Task<List<ConversationResponseDto>> GetMyConversationsAsync(CancellationToken cancellationToken = default);
 
     Task<ConversationResponseDto> GetConversationAsync(Guid conversationId, CancellationToken cancellationToken = default);
 

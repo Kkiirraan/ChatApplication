@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ChatApplication.AuthenticationService.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+049dc4a3a811d20c340698b28b9e9b09126ee073")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d3798a87d2fc9981385e831ed85031fda04a74d6")]
 [assembly: System.Reflection.AssemblyProductAttribute("ChatApplication.AuthenticationService.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ChatApplication.AuthenticationService.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

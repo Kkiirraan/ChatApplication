@@ -16,7 +16,6 @@
     <Folder Include="Realtime\" />
     <Folder Include="Storage\" />
     <Folder Include="Persistence\Configurations\" />
-    <Folder Include="Persistence\Repositories\" />
   </ItemGroup>
 
   <ItemGroup>

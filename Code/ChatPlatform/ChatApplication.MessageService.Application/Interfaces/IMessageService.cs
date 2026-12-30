@@ -8,7 +8,7 @@ public interface IMessageService
        SendMessageDto request,
        CancellationToken cancellationToken = default);
 
-    Task<IReadOnlyList<MessageResponseDto>> GetMessagesAsync(
+    Task<List<MessageResponseDto>> GetMessagesAsync(
         Guid conversationId,
         DateTime? beforeSentAtUtc = null,
         Guid? beforeMessageId = null,

@@ -1,6 +1,8 @@
 using ChatApplication.MessageService.Application.Interfaces;
+using ChatApplication.MessageService.Application.Interfaces.Repositories;
 using ChatApplication.MessageService.Application.Services;
 using ChatApplication.MessageService.Infrastructure.Persistence;
+using ChatApplication.MessageService.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,6 +21,14 @@ builder.Services.AddDbContext<MessageDbContext>(options =>
 builder.Services.AddScoped<IMessageDbContext>(serviceProvider =>
     serviceProvider.GetRequiredService<MessageDbContext>());
 
+// Unit of Work
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+// Repositories
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IChatRequestRepository, ChatRequestRepository>();
+builder.Services.AddScoped<IConversationRepository, ConversationRepository>();
+builder.Services.AddScoped<IMessageRepository, MessageRepository>();
 
 // Application services
 builder.Services.AddScoped<IUserService, UserService>();

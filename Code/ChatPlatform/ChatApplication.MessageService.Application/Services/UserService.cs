@@ -1,16 +1,21 @@
 ﻿using ChatApplication.MessageService.Application.DTOs.Users;
 using ChatApplication.MessageService.Application.Interfaces;
+using ChatApplication.MessageService.Application.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace ChatApplication.MessageService.Application.Services;
 
 public sealed class UserService : IUserService
 {
-    private readonly IMessageDbContext _dbContext;
+    private readonly IUserRepository _userRepository;
+    private readonly ICurrentUserService _currentUserService;
 
-    public UserService(IMessageDbContext dbContext)
+    public UserService(
+    IUserRepository userRepository,
+    ICurrentUserService currentUserService)
     {
-        _dbContext = dbContext;
+        _userRepository = userRepository;
+        _currentUserService = currentUserService;
     }
 
     public async Task<IReadOnlyList<UserResponseDto>> SearchUsersAsync(
@@ -25,20 +30,18 @@ public sealed class UserService : IUserService
 
         searchTerm = searchTerm.Trim();
 
-        var users = await _dbContext.ChatUsers
-            .AsNoTracking()
-            .Where(user =>
-                user.IsActive &&
-                user.Username.Contains(searchTerm))
-            .OrderBy(user => user.Username)
-            .Take(50)
-            .Select(user => new UserResponseDto(
-                user.Id,
-                user.Username,
-                user.ProfileImageUrl,
-                user.IsActive))
-            .ToListAsync(cancellationToken);
+        var users = await _userRepository.SearchUsersAsync(
+             searchTerm,
+             _currentUserService.UserId,
+             50,
+             cancellationToken);
 
-        return users;
+        return users.Select(user => new UserResponseDto(
+          user.Id,
+          user.Username,
+          user.ProfileImageUrl,
+          user.IsActive
+      )).ToList();
+
     }
 }

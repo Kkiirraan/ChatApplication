@@ -12,5 +12,5 @@ public interface IChatRequestService
 
     Task CancelRequestAsync(Guid requestId, CancellationToken cancellationToken = default);
 
-    Task<IReadOnlyList<ChatRequestResponseDto>> GetPendingRequestsAsync(CancellationToken cancellationToken = default);
+    Task<List<ChatRequestResponseDto>> GetPendingRequestsAsync(CancellationToken cancellationToken = default);
 }
